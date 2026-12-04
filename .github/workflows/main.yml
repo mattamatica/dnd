@@ -1,3 +1,4 @@
+
 name: Java Name Sorter CI
 
 on:
@@ -18,11 +19,9 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      # Step 1: Get source code from GitHub
       - name: Checkout source code
         uses: actions/checkout@v6
 
-      # Step 2: Install Java 11
       - name: Set up Java
         uses: actions/setup-java@v6
         with:
@@ -30,20 +29,17 @@ jobs:
           java-version: '11'
           cache: maven
 
-      # Step 3: Display Java version
       - name: Verify Java installation
         run: java -version
 
-      # Step 4: Compile and run JUnit tests
       - name: Build and test with Maven
-        working-directory: NameSorterProject
+        working-directory: NameSorterProjecct
         run: mvn --batch-mode --no-transfer-progress clean verify
 
-      # Step 5: Save test reports
       - name: Upload test reports
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: junit-test-reports
-          path: target/surefire-reports/
+          path: NameSorterProjecct/target/surefire-reports/
           if-no-files-found: ignore
