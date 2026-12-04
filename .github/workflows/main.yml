@@ -1,4 +1,3 @@
-
 name: Java Name Sorter CI
 
 on:
@@ -37,6 +36,7 @@ jobs:
 
       # Step 4: Compile and run JUnit tests
       - name: Build and test with Maven
+        working-directory: NameSorterProject
         run: mvn --batch-mode --no-transfer-progress clean verify
 
       # Step 5: Save test reports
