@@ -33,7 +33,7 @@ jobs:
         run: java -version
 
       - name: Build and test with Maven
-        working-directory: NameSorterProjecct
+        working-directory: NameSorterProject
         run: mvn --batch-mode --no-transfer-progress clean verify
 
       - name: Upload test reports
@@ -41,5 +41,5 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: junit-test-reports
-          path: NameSorterProjecct/target/surefire-reports/
+          path: NameSorterProject/target/surefire-reports/
           if-no-files-found: ignore
