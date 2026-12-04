@@ -1,2 +1,4 @@
 sorted-names-list.txt
 .DS_Store
+.vscode
+.vscode/settings.json
