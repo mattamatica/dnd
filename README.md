@@ -58,3 +58,24 @@ Your submission must meet the following criteria.
 
 Awesome, but not essential criteria
 - Create a build pipeline like Travis or AppVeyor that execute build and test steps.
+
+# Running
+`java -cp target/classes app.NameSorterApp names.txt`
+
+... or replace names.txt with any input file of your choice.
+
+## Testing
+```mvn clean test```
+
+To run any individual set of tests:
+
+```mvn -Dtest=<test set> test```
+
+where <test set> is one of:
+
+- NameSorterTest
+- PersonNameTest
+- FileNameReaderTest
+- NameSorterTest
+- CompositeNameWriterTest
+- FileNameWriterTest
